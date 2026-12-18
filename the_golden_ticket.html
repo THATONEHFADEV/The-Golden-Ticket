@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Golden Ticket</title>
+<style>
+:root{--gold:#f7c84b;--deep:#17120b;--cream:#fff4cf}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff8e7;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 25%,#55401a 0,#21190d 42%,#090807 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#f9d66b66 1px,transparent 1px);background-size:46px 46px;opacity:.22}
+main{width:min(100%,1000px);margin:auto;padding:42px 22px 60px;text-align:center;position:relative}
+.eyebrow{letter-spacing:.35em;text-transform:uppercase;font:600 11px Arial,sans-serif;color:#f6d98c}
+h1{font-size:clamp(42px,8vw,76px);line-height:.95;margin:16px 0 12px;color:#ffe7a0;text-shadow:0 3px 0 #8c5b0a,0 0 28px #e6aa35aa}
+.subtitle{font:15px/1.6 Arial,sans-serif;color:#e7d9b8;max-width:580px;margin:0 auto}
+.stage{height:350px;display:grid;place-items:center;perspective:1000px;margin:18px auto 0;touch-action:none;cursor:grab}
+.stage:active{cursor:grabbing}
+.ticket-wrap{width:min(82vw,510px);height:230px;position:relative;transform-style:preserve-3d;will-change:transform}
+.ticket{position:absolute;inset:0;width:100%;height:100%;transform-style:preserve-3d;transition:filter .3s;filter:drop-shadow(0 24px 24px #0009)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:3px solid #ffedaa;border-radius:15px;background:linear-gradient(135deg,#fff1a7 0%,#d99b22 18%,#ffe58b 37%,#b87912 58%,#f8d66b 78%,#a96d0c 100%);color:#4b2d08;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;box-shadow:inset 0 0 0 7px #9a641c,inset 0 0 0 10px #ffedaa}
+.face:before,.face:after{content:"";position:absolute;inset:15px;border:1px solid #86530e;border-radius:8px;opacity:.75}
+.face:after{inset:22px;border:1px dashed #875711;opacity:.55}
+.front{transform:translateZ(9px)}.back{transform:rotateY(180deg) translateZ(9px);background:linear-gradient(135deg,#e9bd50,#fff0a8,#b77b19)}
+.edge{position:absolute;background:#b47a16}
+.edge.top,.edge.bottom{height:18px;left:9px;right:9px;transform-style:preserve-3d}
+.edge.top{top:-9px;transform:rotateX(90deg);transform-origin:top}
+.edge.bottom{bottom:-9px;transform:rotateX(-90deg);transform-origin:bottom}
+.edge.left,.edge.right{width:18px;top:9px;bottom:9px}
+.edge.left{left:-9px;transform:rotateY(-90deg);transform-origin:left}
+.edge.right{right:-9px;transform:rotateY(90deg);transform-origin:right}
+.ticket-title{font-size:clamp(25px,5vw,40px);font-weight:bold;letter-spacing:.12em;z-index:1;text-shadow:0 1px #fff4bd}
+.ticket-small{font: bold 10px Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;z-index:1;margin:8px 0;color:#70470b}
+.ticket-seal{font-size:26px;margin:5px 0;z-index:1}
+.back .ticket-title{font-size:27px}
+.back .ticket-small{letter-spacing:.2em}
+.controls{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:0 auto 30px}
+button{border:1px solid #f9d87d;background:linear-gradient(135deg,#ffe9a0,#d99a22);color:#382306;border-radius:999px;padding:13px 24px;font-weight:bold;letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 18px #0005;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button.secondary{background:#21190f;color:#ffe6a0;border-color:#9c762e}
+.hint{font:12px Arial,sans-serif;color:#c9b88e;margin-top:-8px}
+.info{max-width:720px;margin:34px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:15px;text-align:left}
+.panel{border:1px solid #80612c;background:#17120ddd;border-radius:16px;padding:22px}
+.panel h2{font-size:20px;color:#f9d77d;margin:0 0 10px}
+.panel p{font:14px/1.65 Arial,sans-serif;color:#e2d5b7;margin:0}
+.notice{grid-column:1/-1;text-align:center;border-color:#c69a42;background:#2b210f}
+.notice p{font-weight:bold;color:#ffe7a0}
+footer{margin-top:35px;font:11px Arial,sans-serif;letter-spacing:.1em;color:#a99a78}
+@media(max-width:600px){main{padding-top:34px}.stage{height:290px}.ticket-wrap{height:180px}.info{grid-template-columns:1fr}.notice{grid-column:auto}.panel{padding:19px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">A little recognition goes a long way</div>
+  <h1>THE GOLDEN<br>TICKET</h1>
+  <p class="subtitle">A special reward for a student who shows outstanding behavior, kindness, respect, and responsibility.</p>
+
+  <div class="stage" id="stage" aria-label="Interactive 3D golden ticket. Drag to rotate.">
+    <div class="ticket-wrap" id="ticketWrap">
+      <div class="ticket" id="ticket">
+        <div class="face front">
+          <div class="ticket-small">One special reward</div>
+          <div class="ticket-title">GOLDEN TICKET</div>
+          <div class="ticket-seal">✦</div>
+          <div class="ticket-small">Awarded for outstanding behavior</div>
+        </div>
+        <div class="face back">
+          <div class="ticket-small">The Golden Ticket</div>
+          <div class="ticket-title">YOU EARNED IT!</div>
+          <div class="ticket-seal">★</div>
+          <div class="ticket-small">Kindness • Respect • Responsibility</div>
+        </div>
+        <div class="edge top"></div><div class="edge bottom"></div><div class="edge left"></div><div class="edge right"></div>
+      </div>
+    </div>
+  </div>
+  <div class="controls">
+    <button id="spin">↻ Spin the Ticket</button>
+    <button class="secondary" id="reset">Reset View</button>
+  </div>
+  <div class="hint">Drag the ticket to turn it • Use the spin button for a full 3D rotation</div>
+
+  <section class="info">
+    <article class="panel">
+      <h2>🏆 Who can win?</h2>
+      <p>The Golden Ticket is awarded to a student who consistently demonstrates good behavior, follows classroom rules, respects others, and makes positive choices.</p>
+    </article>
+    <article class="panel">
+      <h2>✨ The reward</h2>
+      <p>One deserving student will be selected to receive a special reward. Keep showing kindness, responsibility, and your best behavior!</p>
+    </article>
+    <article class="panel notice">
+      <h2>📣 Important Notice</h2>
+      <p>The winner will be rewarded. Inquiries will be handled by the Classroom Officers.</p>
+    </article>
+  </section>
+  <footer>THE GOLDEN TICKET · GOOD CHOICES DESERVE RECOGNITION</footer>
+</main>
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const wrap = document.getElementById('ticketWrap');
+  const spin = document.getElementById('spin');
+  const reset = document.getElementById('reset');
+
+  let rotX = -12, rotY = -24;
+  let dragging = false, lastX = 0, lastY = 0;
+  let animationFrame = 0;
+
+  function draw() {
+    wrap.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+  }
+  function stopSpin() {
+    if (animationFrame) cancelAnimationFrame(animationFrame);
+    animationFrame = 0;
+  }
+
+  stage.addEventListener('pointerdown', (event) => {
+    stopSpin();
+    dragging = true;
+    lastX = event.clientX;
+    lastY = event.clientY;
+    stage.setPointerCapture(event.pointerId);
+    stage.style.cursor = 'grabbing';
+    event.preventDefault();
+  });
+
+  stage.addEventListener('pointermove', (event) => {
+    if (!dragging) return;
+    const dx = event.clientX - lastX;
+    const dy = event.clientY - lastY;
+    rotY += dx * 0.8;
+    rotX = Math.max(-80, Math.min(80, rotX - dy * 0.7));
+    lastX = event.clientX;
+    lastY = event.clientY;
+    draw();
+    event.preventDefault();
+  });
+
+  function endDrag() {
+    dragging = false;
+    stage.style.cursor = 'grab';
+  }
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+  stage.addEventListener('lostpointercapture', endDrag);
+
+  spin.addEventListener('click', () => {
+    stopSpin();
+    const startY = rotY;
+    const startX = rotX;
+    const startTime = performance.now();
+    const duration = 1800;
+
+    function animate(now) {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      rotY = startY + 1080 * eased;
+      rotX = startX + Math.sin(progress * Math.PI * 4) * 8;
+      draw();
+      if (progress < 1) animationFrame = requestAnimationFrame(animate);
+      else animationFrame = 0;
+    }
+    animationFrame = requestAnimationFrame(animate);
+  });
+
+  reset.addEventListener('click', () => {
+    stopSpin();
+    rotX = -12;
+    rotY = -24;
+    draw();
+  });
+
+  draw();
+})();
+</script>
+</body>
+</html>
